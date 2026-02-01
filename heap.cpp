@@ -8,16 +8,7 @@ heap::heap(){
 }
 
 void heap::print(){
-  //figure out how many tabs the furthest one out is
-  
-  
-  /*for(int i = size; i > 0; i++){
-    //start at right most
-    if(i =
-    cout<<"\t"<<endl;
-    
-  }
-  */
+  cout<<"# levels: "<< floor(log2(size)) + 1 <<endl;
 
   for(int i = 1; i < size; i++){
     cout<<myheap[i]<<endl;
@@ -28,21 +19,35 @@ void heap::print(){
 //insert value into next available spot in array
 void heap::insert(int value){
   myheap[size] = value;
-  sort(size);
+  if(size != 1){
+    sort(size);
+  }
   size++;
   return;
 }
 
-//take the value u just added CURRENT stores the current position of the value being added
+//take the value u just added CURRENT stores the current position of the value being added PROLLY RENAME TO 
 void heap::sort(int current){
-  //check if parent is larger
+
+  //store index of parent of the current
   int parent = floor(current / 2);
+  if(current != 1){
+    //check if current is larger than parent
+    if(myheap[parent] < myheap[current]){
+      //if it IS Bigger..
+      //than the value of current with the parent
+      int parentValue = myheap[parent];
+      myheap[parent] = myheap[current];
+      myheap[current] = parentValue;
+      
+      
+      current = parent; //set current position to old parent index
+      sort(current); //call again with new index at 
+    }
+  }
+
   
-  if(myHeap[parent] > )
-  //if it is swap it with the parent
-
-
-  //recursivly call again
-
+  //if not.. lets just leave!
+  return;
 
 }
