@@ -1,7 +1,7 @@
 #include "heap.h"
 
 heap::heap(){
-  //fill it with 0's
+  //fill it with 0's .. is this necessary???
   for(int i = 1; i > 101; i++){
     myheap[i] = 0;
   }  
@@ -13,6 +13,54 @@ void heap::print(){
   for(int i = 1; i < size; i++){
     cout<<myheap[i]<<endl;
   }
+
+  cout<<"Attempt to print pretty: " <<endl;
+
+  int levels = floor(log2(size)) + 1;
+  int parentNodes = levels - 1; //# of times need to print parent and children
+
+  //do this for # of nodes time
+  /for(int j = 0; j < parentNodes; j++){
+    
+  //iterate from end of list to root
+  for(int i = size; i > 0; i--){
+    //AT CURRENT INDEX
+    //print RIGHT side of tree first
+    
+    if(size == i){ //on first number 
+      for(int i = 0; i < levels; i++){
+	cout<<"\t";
+      }
+      cout<<myheap[i]<<endl;
+    }
+    if(i == size - 1) {
+      for(int i = 0; i < levels-1; i++){
+	cout<<"\t";
+      }
+      int parent = floor(i / 2);
+      cout<<myheap[parent]<<endl;
+    }
+    if(i == size - 2) {
+      for(int i = 0; i < levels; i++){
+	cout<<"\t";
+      }
+      int parent = floor(i / 2);
+      cout<<myheap[i]<<endl;
+    }
+    //print ROOT
+
+    //print LEFT side of tree
+
+    
+    //# levels - 1 = # parent nodes needed to be printed
+    //print right node
+    //print parent node
+    //print left node
+    //print parent of ^^ that node
+  }
+   }
+  
+  
 }
 
 
@@ -20,14 +68,14 @@ void heap::print(){
 void heap::insert(int value){
   myheap[size] = value;
   if(size != 1){
-    sort(size);
+    swap(size);
   }
   size++;
   return;
 }
 
 //take the value u just added CURRENT stores the current position of the value being added PROLLY RENAME TO 
-void heap::sort(int current){
+void heap::swap(int current){
 
   //store index of parent of the current
   int parent = floor(current / 2);
@@ -42,7 +90,7 @@ void heap::sort(int current){
       
       
       current = parent; //set current position to old parent index
-      sort(current); //call again with new index at 
+      swap(current); //call again with new index at 
     }
   }
 

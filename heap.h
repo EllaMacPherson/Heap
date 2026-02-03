@@ -10,7 +10,7 @@ class heap{
   
   void print(); //print myheap
   void insert(int value); //insert number into end of heap -> calls sort
-  void sort(int current); //sort that number to thee correct position
+  void swap(int current); //sort that number to thee correct position
 
   void removeMax(); //removes top number (root)
   void removeAll(); //removes every number from heap
