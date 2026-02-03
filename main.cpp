@@ -11,7 +11,7 @@ int main(){
   
   while(true){
     input.clear();
-    cout<<"Enter ADD, PRINT or.. ?"<<endl;
+    cout<<"Enter ADD, PRINT, RMMAX or.. ?"<<endl;
     
     getline(cin, input);
 
@@ -25,6 +25,10 @@ int main(){
 
     if(input == "PRINT" || input == "print"){
       Heap->print(0, 1);
+    }
+
+    if(input == "RMMAX" || input == "rmmax"){
+      Heap->removeMax();
     }
     
   }
