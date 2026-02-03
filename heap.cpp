@@ -7,63 +7,33 @@ heap::heap(){
   }  
 }
 
-void heap::print(){
-  cout<<"# levels: "<< floor(log2(size)) + 1 <<endl;
-
+void heap::print(int depth, int index){ //level starts at 0, index = current index of array
+  /*
   for(int i = 1; i < size; i++){
     cout<<myheap[i]<<endl;
   }
 
-  cout<<"Attempt to print pretty: " <<endl;
+  cout<<"Attempt to print pretty: " <<endl;*/
 
-  int levels = floor(log2(size)) + 1;
-  int parentNodes = levels - 1; //# of times need to print parent and children
-
-  //do this for # of nodes time
-  /for(int j = 0; j < parentNodes; j++){
-    
-  //iterate from end of list to root
-  for(int i = size; i > 0; i--){
-    //AT CURRENT INDEX
-    //print RIGHT side of tree first
-    
-    if(size == i){ //on first number 
-      for(int i = 0; i < levels; i++){
-	cout<<"\t";
-      }
-      cout<<myheap[i]<<endl;
-    }
-    if(i == size - 1) {
-      for(int i = 0; i < levels-1; i++){
-	cout<<"\t";
-      }
-      int parent = floor(i / 2);
-      cout<<myheap[parent]<<endl;
-    }
-    if(i == size - 2) {
-      for(int i = 0; i < levels; i++){
-	cout<<"\t";
-      }
-      int parent = floor(i / 2);
-      cout<<myheap[i]<<endl;
-    }
-    //print ROOT
-
-    //print LEFT side of tree
-
-    
-    //# levels - 1 = # parent nodes needed to be printed
-    //print right node
-    //print parent node
-    //print left node
-    //print parent of ^^ that node
+  if((index * 2) + 1 < size){
+    print(depth+1,(index*2+1));
+  
   }
-   }
+  for(int i = 0; i < depth; i++){
+    cout<<"\t";
+  }
+  cout<<myheap[index]<<endl;
+  //do left side
+  if(index * 2 < size){
+    print(depth+1, index*2);
+  
+  }
   
   
 }
 
 
+//99% sure this is working amazing
 //insert value into next available spot in array
 void heap::insert(int value){
   myheap[size] = value;
@@ -74,6 +44,7 @@ void heap::insert(int value){
   return;
 }
 
+//99% sure this is working amazing as well
 //take the value u just added CURRENT stores the current position of the value being added PROLLY RENAME TO 
 void heap::swap(int current){
 

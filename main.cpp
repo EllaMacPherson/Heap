@@ -24,7 +24,7 @@ int main(){
     }
 
     if(input == "PRINT" || input == "print"){
-      Heap->print();
+      Heap->print(0, 1);
     }
     
   }

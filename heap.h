@@ -8,7 +8,7 @@ class heap{
   //constructer
   heap(); //fills array with 0's
   
-  void print(); //print myheap
+  void print(int depth, int index); //print myheap
   void insert(int value); //insert number into end of heap -> calls sort
   void swap(int current); //sort that number to thee correct position
 
@@ -18,4 +18,5 @@ class heap{
   //heap array + 1 so indexs go from 1->100 NOT 0-99
   int myheap[101];
   int size = 1; //index of next empty slot of the array
+  
 };
