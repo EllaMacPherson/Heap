@@ -1,7 +1,5 @@
 #include "heap.h"
 
-void swapDown(int index);
-
 heap::heap(){
   //fill it with 0's .. is this necessary???
   for(int i = 1; i > 101; i++){
@@ -9,18 +7,65 @@ heap::heap(){
   }  
 }
 
+//WORKS
 void heap::removeMax(){
-  cout<<"Root being remove: " <<myheap[1]<<endl;
+  //  cout<<"Root being remove: " <<myheap[1]<<endl;
   //replace root with the LAST element in heap NOT WORKINGG!!!!
-  myheap[1] = myheap[size-1];
-  size--; //reduce size of array by 1
-  cout<<"new root: "<< myheap[1]<<endl; //pretty sure this works!
-  swapDown(1);  
+  if(size > 2){ //if there is more than 1 element in the array
+      myheap[1] = myheap[size-1];
+      size--; //reduce size of array by 1
+      //  cout<<"new root: "<< myheap[1]<<endl; //pretty sure this works!
+      swapDown(1);  
+  }
+  else{
+    size = 1; //there is NOTHING left!!!!
+    return;
+  }
+
 }
 
-void swapDown(int index){
+//WORKS 
+void heap::swapDown(int index){
   //check right and left children if > THAN current index (starting with our new root)
-  cout<<"Running swap down"<<endl;
+  //  cout<<"Running swap down, index: "<< index <<endl;
+
+  //if either is bigger ALSO if they are in bounds
+  if((myheap[index] < myheap[index*2] && ((index*2) < size)) || (myheap[index] < myheap[(index*2) + 1] && ((index*2) < size))){
+    //then compare left and right to each other. and swap with the greater one
+    if(myheap[index * 2] > myheap[(index * 2) + 1]){ //left child is bigger
+      int temp = 0;
+      temp = myheap[index*2]; //store what was theree
+      myheap[index*2] = myheap[index]; //set child to current
+      myheap[index] = temp; //set current to child
+
+      //call again new index = index * 2
+      swapDown((index*2));
+      
+    }
+    else if(myheap[index * 2] < myheap[(index * 2) + 1]){// if right child is bigger
+      int temp = 0;
+      temp = myheap[(index*2) + 1];
+      myheap[(index*2) + 1] = myheap[index]; //set child to current
+      myheap[index] = temp;//set current to child
+
+      swapDown((index*2)+1);
+
+    }
+    /*else{ //they are equal so im just gonna THROW it in to right?
+   
+      int temp = 0;
+      temp = myheap[(index*2) + 1];
+      myheap[(index*2) + 1] = myheap[index]; //set child to current
+      myheap[index] = temp;//set current to child
+
+      swapDown((index*2)+1);
+
+      }*/
+
+  }
+  else{ //they are NOT bigger we must return and end our beautfiful recursion THIS ALSO MIGHT WORK FOR LEAF CONDITION BECAUSEE MY ARRAY IS FILLED WITH 0's!!!
+    return;
+  }
   //swap the current one with THE LARGER CHILD!!!!!!!!!!! so check both of them and CHOOSE the one thats larger to swap
   //swap CURRENT parent -> largest child essentially
 
@@ -39,7 +84,10 @@ void heap::print(int depth, int index){ //level starts at 0, index = current ind
     cout<<"\t";
   }
 
-  cout<<myheap[index]<<endl;
+  if(size != 1){
+    cout<<myheap[index]<<endl;
+  }
+  
   
   //do left side
   if(index * 2 < size){

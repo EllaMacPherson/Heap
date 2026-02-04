@@ -11,6 +11,7 @@ class heap{
   void print(int depth, int index); //print myheap
   void insert(int value); //insert number into end of heap -> calls sort
   void swap(int current); //sort that number to thee correct position
+  void swapDown(int index); //swap downwards
 
   void removeMax(); //removes top number (root)
   void removeAll(); //removes every number from heap
