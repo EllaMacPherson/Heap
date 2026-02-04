@@ -11,7 +11,7 @@ int main(){
   
   while(true){
     input.clear();
-    cout<<"Enter ADD, PRINT, RMMAX or.. ?"<<endl;
+    cout<<"Enter ADD, PRINT, RM MAX, RM ALL.. ?"<<endl;
     
     getline(cin, input);
 
@@ -29,6 +29,18 @@ int main(){
 
     if(input == "RMMAX" || input == "rmmax"){
       Heap->removeMax();
+    }
+
+    if(input == "RM ALL" || input == "rm all"){
+
+      //      int i = 1;
+      while(Heap->size != 1){
+	//cout<<"Remove #: "<<i<<endl;
+	Heap->removeMax();
+	//	Heap->print(0, 1);
+	//	cout<<endl;
+	//i++;
+      }
     }
     
   }

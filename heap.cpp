@@ -9,7 +9,7 @@ heap::heap(){
 
 //WORKS
 void heap::removeMax(){
-  //  cout<<"Root being remove: " <<myheap[1]<<endl;
+  cout<<myheap[1]<<endl;
   //replace root with the LAST element in heap NOT WORKINGG!!!!
   if(size > 2){ //if there is more than 1 element in the array
       myheap[1] = myheap[size-1];
@@ -24,7 +24,7 @@ void heap::removeMax(){
 
 }
 
-//WORKS 
+//WOOOORKS!!!!
 void heap::swapDown(int index){
   //check right and left children if > THAN current index (starting with our new root)
   //  cout<<"Running swap down, index: "<< index <<endl;
@@ -51,7 +51,7 @@ void heap::swapDown(int index){
       swapDown((index*2)+1);
 
     }
-    /*else{ //they are equal so im just gonna THROW it in to right?
+    else{ //they are equal so im just gonna THROW it in to right?
    
       int temp = 0;
       temp = myheap[(index*2) + 1];
@@ -59,9 +59,7 @@ void heap::swapDown(int index){
       myheap[index] = temp;//set current to child
 
       swapDown((index*2)+1);
-
-      }*/
-
+    }
   }
   else{ //they are NOT bigger we must return and end our beautfiful recursion THIS ALSO MIGHT WORK FOR LEAF CONDITION BECAUSEE MY ARRAY IS FILLED WITH 0's!!!
     return;
