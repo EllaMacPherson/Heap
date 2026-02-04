@@ -1,6 +1,7 @@
 #include <iostream>
 #include <string>
 #include "heap.h"
+#include <fstream>
 
 using namespace std;
 
@@ -11,7 +12,7 @@ int main(){
   
   while(true){
     input.clear();
-    cout<<"Enter ADD, PRINT, RM MAX, RM ALL.. ?"<<endl;
+    cout<<"Enter ADD, FILE ADD, PRINT, RM MAX, RM ALL"<<endl;
     
     getline(cin, input);
 
@@ -27,7 +28,7 @@ int main(){
       Heap->print(0, 1);
     }
 
-    if(input == "RMMAX" || input == "rmmax"){
+    if(input == "RM MAX" || input == "rm max"){
       Heap->removeMax();
     }
 
@@ -40,6 +41,29 @@ int main(){
 	//	Heap->print(0, 1);
 	//	cout<<endl;
 	//i++;
+      }
+    }
+
+    if(input == "FILE ADD" || input == "file add"){
+      string filename;
+      int number = 0;
+      cout<<"Please enter name of file: "<<endl;
+      getline(cin, filename);
+
+      //open file
+      ifstream inputFile;
+      inputFile.open(filename);
+
+      if(!inputFile.is_open()){ //if not open
+	cout<<"File does not exist"<<endl; 
+      }
+      else{
+
+	while(inputFile >> number){
+	  Heap->insert(number); //add each number to the heap
+	}
+	
+	cout<<"File has been succesfully added"<<endl;
       }
     }
     
